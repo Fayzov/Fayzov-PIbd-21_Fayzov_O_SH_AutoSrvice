@@ -1,13 +1,38 @@
 ﻿using System;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AutoService.Models
 {
+    [Table("used_parts")]
     public class UsedPart
     {
-        public int Id { get; private set; }
-        public int AppointmentId { get; private set; }
-        public int CarPartId { get; private set; }
-        public int Quantity { get; private set; }
+        [Key]
+        [Column("id")]
+        public int Id { get; protected internal set; }
+
+        [Required]
+        [Column("appointment_id")]
+        public int AppointmentId { get; protected internal set; }
+
+        [ForeignKey(nameof(AppointmentId))]
+        [Browsable(false)]
+        public Appointment? Appointment { get; protected internal set; }
+
+        [Required]
+        [Column("car_part_id")]
+        public int CarPartId { get; protected internal set; }
+
+        [ForeignKey(nameof(CarPartId))]
+        [Browsable(false)]
+        public CarPart? CarPart { get; protected internal set; }
+
+        [Required]
+        [Column("quantity")]
+        public int Quantity { get; protected internal set; }
+
+        protected UsedPart() { }
 
         private UsedPart(int appointmentId, int carPartId, int quantity)
         {

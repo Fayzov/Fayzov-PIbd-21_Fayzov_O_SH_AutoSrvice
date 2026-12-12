@@ -1,6 +1,8 @@
-﻿using Unity;
+﻿using Serilog;
+using Unity;
+using AutoService.Data;
+using AutoService.Repositories.Implementations;
 using AutoService.Repositories.Interfaces;
-using AutoService.Repositories.Stubs;
 
 namespace AutoService
 {
@@ -10,14 +12,18 @@ namespace AutoService
         {
             var container = new UnityContainer();
 
-            container.RegisterSingleton<IClientRepository, ClientRepositoryStub>();
-            container.RegisterSingleton<IMechanicRepository, MechanicRepositoryStub>();
-            container.RegisterSingleton<ICarRepository, CarRepositoryStub>();
-            container.RegisterSingleton<IWorkTypeRepository, WorkTypeRepositoryStub>();
-            container.RegisterSingleton<ICarPartRepository, CarPartRepositoryStub>();
-            container.RegisterSingleton<IAppointmentRepository, AppointmentRepositoryStub>();
-            container.RegisterSingleton<IPerformedWorkRepository, PerformedWorkRepositoryStub>();
-            container.RegisterSingleton<IUsedPartRepository, UsedPartRepositoryStub>();
+            container.RegisterInstance<ILogger>(Log.Logger);
+
+            container.RegisterType<DataContext>();
+
+            container.RegisterType<IClientRepository, ClientRepository>();
+            container.RegisterType<IMechanicRepository, MechanicRepository>();
+            container.RegisterType<ICarRepository, CarRepository>();
+            container.RegisterType<IWorkTypeRepository, WorkTypeRepository>();
+            container.RegisterType<ICarPartRepository, CarPartRepository>();
+            container.RegisterType<IAppointmentRepository, AppointmentRepository>();
+            container.RegisterType<IPerformedWorkRepository, PerformedWorkRepository>();
+            container.RegisterType<IUsedPartRepository, UsedPartRepository>();
 
             container.RegisterType<MainForm>();
             container.RegisterType<ClientListForm>();

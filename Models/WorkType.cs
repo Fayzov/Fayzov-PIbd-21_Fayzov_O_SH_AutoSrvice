@@ -1,29 +1,48 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection;
 using AutoService.Enums;
 
 namespace AutoService.Models
 {
+    [Table("work_types")]
     public class WorkType
     {
-        public int Id { get; private set; }
+        [Key]
+        [Column("id")]
+        public int Id { get; protected internal set; }
 
+        [Required]
+        [Column("name")]
         [DisplayName("Название")]
-        public string Name { get; private set; }
+        public string Name { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("hours")]
         [DisplayName("Нормо-часы")]
-        public decimal Hours { get; private set; }
+        public decimal Hours { get; protected internal set; }
 
+        [Required]
+        [Column("price")]
         [DisplayName("Стоимость")]
-        public decimal Price { get; private set; }
+        public decimal Price { get; protected internal set; }
 
-        [Browsable(false)] 
-        public WorkCategory Categories { get; private set; }
+        [Required]
+        [Column("categories")]
+        [Browsable(false)]
+        public WorkCategory Categories { get; protected internal set; }
 
+        [NotMapped]
         [DisplayName("Категории")]
         public string CategoriesDisplay => GetCategoriesDescription();
+
+        [Browsable(false)]
+        public ICollection<PerformedWork> PerformedWorks { get; protected internal set; } = new List<PerformedWork>();
+
+        protected WorkType() { }
 
         private WorkType(string name, decimal hours, decimal price, WorkCategory categories)
         {

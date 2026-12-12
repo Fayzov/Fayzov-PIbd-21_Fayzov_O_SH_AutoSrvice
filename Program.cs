@@ -1,3 +1,7 @@
+using System;
+using System.Windows.Forms;
+using Microsoft.Extensions.Configuration;
+using Serilog;
 using Unity;
 
 namespace AutoService
@@ -7,13 +11,35 @@ namespace AutoService
         [STAThread]
         static void Main()
         {
-            ApplicationConfiguration.Initialize();
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
+                .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
 
-            var container = ContainerConfig.Configure();
+            Log.Logger = new LoggerConfiguration()
+                .ReadFrom.Configuration(configuration)
+                .CreateLogger();
 
-            var mainForm = container.Resolve<MainForm>();
+            try
+            {
+                Log.Information("Запуск приложения AutoService");
+                ApplicationConfiguration.Initialize();
 
-            Application.Run(mainForm);
+                var container = ContainerConfig.Configure();
+                var mainForm = container.Resolve<MainForm>();
+
+                Application.Run(mainForm);
+            }
+            catch (Exception ex)
+            {
+                Log.Fatal(ex, "Критическая ошибка при работе приложения");
+                throw;
+            }
+            finally
+            {
+                Log.Information("Завершение работы приложения AutoService");
+                Log.CloseAndFlush();
+            }
         }
     }
 }

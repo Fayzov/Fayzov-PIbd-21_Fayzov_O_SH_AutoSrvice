@@ -29,96 +29,89 @@
             PerformedWorksToolStripMenuItem = new ToolStripMenuItem();
             UsedPartsToolStripMenuItem = new ToolStripMenuItem();
             ReportsToolStripMenuItem = new ToolStripMenuItem();
+            WordReportToolStripMenuItem = new ToolStripMenuItem();
+            ExcelReportToolStripMenuItem = new ToolStripMenuItem();
+            PdfReportToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
-            // 
-            // menuStrip1
-            // 
+
             menuStrip1.ImageScalingSize = new Size(24, 24);
             menuStrip1.Items.AddRange(new ToolStripItem[] { ReferencesToolStripMenuItem, OperationsToolStripMenuItem, ReportsToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 33);
             menuStrip1.TabIndex = 0;
-            // 
-            // ReferencesToolStripMenuItem (Справочники)
-            // 
+
             ReferencesToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { ClientsToolStripMenuItem, MechanicsToolStripMenuItem, CarsToolStripMenuItem, WorkTypesToolStripMenuItem, CarPartsToolStripMenuItem });
             ReferencesToolStripMenuItem.Name = "ReferencesToolStripMenuItem";
             ReferencesToolStripMenuItem.Size = new Size(139, 29);
             ReferencesToolStripMenuItem.Text = "Справочники";
-            // 
-            // ClientsToolStripMenuItem
-            // 
+
             ClientsToolStripMenuItem.Name = "ClientsToolStripMenuItem";
             ClientsToolStripMenuItem.Size = new Size(270, 34);
             ClientsToolStripMenuItem.Text = "Клиенты";
             ClientsToolStripMenuItem.Click += ClientsToolStripMenuItem_Click;
-            // 
-            // MechanicsToolStripMenuItem
-            // 
+
             MechanicsToolStripMenuItem.Name = "MechanicsToolStripMenuItem";
             MechanicsToolStripMenuItem.Size = new Size(270, 34);
             MechanicsToolStripMenuItem.Text = "Механики";
             MechanicsToolStripMenuItem.Click += MechanicsToolStripMenuItem_Click;
-            // 
-            // CarsToolStripMenuItem
-            // 
+
             CarsToolStripMenuItem.Name = "CarsToolStripMenuItem";
             CarsToolStripMenuItem.Size = new Size(270, 34);
             CarsToolStripMenuItem.Text = "Автомобили";
             CarsToolStripMenuItem.Click += CarsToolStripMenuItem_Click;
-            // 
-            // WorkTypesToolStripMenuItem
-            // 
+
             WorkTypesToolStripMenuItem.Name = "WorkTypesToolStripMenuItem";
             WorkTypesToolStripMenuItem.Size = new Size(270, 34);
             WorkTypesToolStripMenuItem.Text = "Виды работ";
             WorkTypesToolStripMenuItem.Click += WorkTypesToolStripMenuItem_Click;
-            // 
-            // CarPartsToolStripMenuItem
-            // 
+
             CarPartsToolStripMenuItem.Name = "CarPartsToolStripMenuItem";
             CarPartsToolStripMenuItem.Size = new Size(270, 34);
             CarPartsToolStripMenuItem.Text = "Запчасти";
             CarPartsToolStripMenuItem.Click += CarPartsToolStripMenuItem_Click;
-            // 
-            // OperationsToolStripMenuItem (Операции)
-            // 
+
             OperationsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { AppointmentsToolStripMenuItem, PerformedWorksToolStripMenuItem, UsedPartsToolStripMenuItem });
             OperationsToolStripMenuItem.Name = "OperationsToolStripMenuItem";
             OperationsToolStripMenuItem.Size = new Size(112, 29);
             OperationsToolStripMenuItem.Text = "Операции";
-            // 
-            // AppointmentsToolStripMenuItem
-            // 
+
             AppointmentsToolStripMenuItem.Name = "AppointmentsToolStripMenuItem";
             AppointmentsToolStripMenuItem.Size = new Size(300, 34);
             AppointmentsToolStripMenuItem.Text = "Записи на ремонт";
             AppointmentsToolStripMenuItem.Click += AppointmentsToolStripMenuItem_Click;
-            // 
-            // PerformedWorksToolStripMenuItem
-            // 
+
             PerformedWorksToolStripMenuItem.Name = "PerformedWorksToolStripMenuItem";
             PerformedWorksToolStripMenuItem.Size = new Size(300, 34);
             PerformedWorksToolStripMenuItem.Text = "Выполненные работы";
             PerformedWorksToolStripMenuItem.Click += PerformedWorksToolStripMenuItem_Click;
-            // 
-            // UsedPartsToolStripMenuItem
-            // 
+
             UsedPartsToolStripMenuItem.Name = "UsedPartsToolStripMenuItem";
             UsedPartsToolStripMenuItem.Size = new Size(300, 34);
             UsedPartsToolStripMenuItem.Text = "Использованные запчасти";
             UsedPartsToolStripMenuItem.Click += UsedPartsToolStripMenuItem_Click;
-            // 
-            // ReportsToolStripMenuItem (Отчёты)
-            // 
+
+            ReportsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { WordReportToolStripMenuItem, ExcelReportToolStripMenuItem, PdfReportToolStripMenuItem });
             ReportsToolStripMenuItem.Name = "ReportsToolStripMenuItem";
             ReportsToolStripMenuItem.Size = new Size(88, 29);
             ReportsToolStripMenuItem.Text = "Отчёты";
-            // 
-            // MainForm
-            // 
+
+            WordReportToolStripMenuItem.Name = "WordReportToolStripMenuItem";
+            WordReportToolStripMenuItem.Size = new Size(320, 34);
+            WordReportToolStripMenuItem.Text = "Справочники (Word)";
+            WordReportToolStripMenuItem.Click += WordReportToolStripMenuItem_Click;
+
+            ExcelReportToolStripMenuItem.Name = "ExcelReportToolStripMenuItem";
+            ExcelReportToolStripMenuItem.Size = new Size(320, 34);
+            ExcelReportToolStripMenuItem.Text = "Сводный по операциям (Excel)";
+            ExcelReportToolStripMenuItem.Click += ExcelReportToolStripMenuItem_Click;
+
+            PdfReportToolStripMenuItem.Name = "PdfReportToolStripMenuItem";
+            PdfReportToolStripMenuItem.Size = new Size(320, 34);
+            PdfReportToolStripMenuItem.Text = "Диаграмма выручки (PDF)";
+            PdfReportToolStripMenuItem.Click += PdfReportToolStripMenuItem_Click;
+
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
@@ -146,5 +139,8 @@
         private ToolStripMenuItem PerformedWorksToolStripMenuItem;
         private ToolStripMenuItem UsedPartsToolStripMenuItem;
         private ToolStripMenuItem ReportsToolStripMenuItem;
+        private ToolStripMenuItem WordReportToolStripMenuItem;
+        private ToolStripMenuItem ExcelReportToolStripMenuItem;
+        private ToolStripMenuItem PdfReportToolStripMenuItem;
     }
 }

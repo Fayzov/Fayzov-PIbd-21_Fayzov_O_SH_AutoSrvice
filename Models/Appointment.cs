@@ -1,13 +1,45 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AutoService.Models
 {
+    [Table("appointments")]
     public class Appointment
     {
-        public int Id { get; private set; }
-        public int CarId { get; private set; }
-        public int MechanicId { get; private set; }
-        public DateTime AppointmentDate { get; private set; }
+        [Key]
+        [Column("id")]
+        public int Id { get; protected internal set; }
+
+        [Required]
+        [Column("car_id")]
+        public int CarId { get; protected internal set; }
+
+        [ForeignKey(nameof(CarId))]
+        [Browsable(false)]
+        public Car? Car { get; protected internal set; }
+
+        [Required]
+        [Column("mechanic_id")]
+        public int MechanicId { get; protected internal set; }
+
+        [ForeignKey(nameof(MechanicId))]
+        [Browsable(false)]
+        public Mechanic? Mechanic { get; protected internal set; }
+
+        [Required]
+        [Column("appointment_date")]
+        public DateTime AppointmentDate { get; protected internal set; }
+
+        [Browsable(false)]
+        public ICollection<PerformedWork> PerformedWorks { get; protected internal set; } = new List<PerformedWork>();
+
+        [Browsable(false)]
+        public ICollection<UsedPart> UsedParts { get; protected internal set; } = new List<UsedPart>();
+
+        protected Appointment() { }
 
         private Appointment(int carId, int mechanicId, DateTime appointmentDate)
         {

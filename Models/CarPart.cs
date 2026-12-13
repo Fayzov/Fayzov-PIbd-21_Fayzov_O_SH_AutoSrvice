@@ -1,24 +1,42 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AutoService.Models
 {
+    [Table("car_parts")]
     public class CarPart
     {
-        public int Id { get; private set; }
+        [Key]
+        [Column("id")]
+        public int Id { get; protected internal set; }
 
+        [Required]
+        [Column("name")]
         [DisplayName("Название")]
-        public string Name { get; private set; }
+        public string Name { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("article")]
         [DisplayName("Артикул")]
-        public string Article { get; private set; }
+        public string Article { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("price")]
         [DisplayName("Цена")]
-        public decimal Price { get; private set; }
+        public decimal Price { get; protected internal set; }
 
+        [Required]
+        [Column("stock_quantity")]
         [DisplayName("Остаток на складе")]
-        public int StockQuantity { get; private set; }
+        public int StockQuantity { get; protected internal set; }
 
+        [Browsable(false)]
+        public ICollection<UsedPart> UsedParts { get; protected internal set; } = new List<UsedPart>();
+
+        protected CarPart() { }
 
         private CarPart(string name, string article, decimal price, int stockQuantity)
         {
@@ -42,6 +60,15 @@ namespace AutoService.Models
 
             return new CarPart(name, article, price.Value, stockQuantity.Value);
         }
+
+        public void DecreaseStock(int quantity)
+        {
+            if (quantity <= 0) throw new ArgumentException("Количество для списания должно быть больше нуля.");
+            if (StockQuantity < quantity) throw new InvalidOperationException($"Недостаточно запчастей на складе (доступно: {StockQuantity}).");
+            StockQuantity -= quantity;
+        }
+
+       
 
         internal void SetId(int id) => Id = id;
     }

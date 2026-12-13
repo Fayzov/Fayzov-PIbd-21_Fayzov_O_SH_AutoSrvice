@@ -1,23 +1,46 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AutoService.Models
 {
+    [Table("cars")]
     public class Car
     {
-        public int Id { get; private set; }
+        [Key]
+        [Column("id")]
+        public int Id { get; protected internal set; }
 
+        [Required]
+        [Column("client_id")]
         [DisplayName("ID клиента")]
-        public int ClientId { get; private set; }
+        public int ClientId { get; protected internal set; }
 
+        [ForeignKey(nameof(ClientId))]
+        [Browsable(false)]
+        public Client? Client { get; protected internal set; }
+
+        [Required]
+        [Column("brand")]
         [DisplayName("Марка")]
-        public string Brand { get; private set; }
+        public string Brand { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("model")]
         [DisplayName("Модель")]
-        public string Model { get; private set; }
+        public string Model { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("car_numbers")]
         [DisplayName("Госномер")]
-        public string CarNumbers { get; private set; }
+        public string CarNumbers { get; protected internal set; } = string.Empty;
+
+        [Browsable(false)]
+        public ICollection<Appointment> Appointments { get; protected internal set; } = new List<Appointment>();
+
+        protected Car() { }
 
         private Car(int clientId, string brand, string model, string carNumbers)
         {

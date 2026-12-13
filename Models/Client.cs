@@ -1,21 +1,37 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AutoService.Models
 {
+    [Table("clients")]
     public class Client
     {
-        public int Id { get; private set; }
+        [Key]
+        [Column("id")]
+        public int Id { get; protected internal set; }
 
+        [Required]
+        [Column("name")]
         [DisplayName("Имя")]
-        public string Name { get; private set; }
+        public string Name { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("surname")]
         [DisplayName("Фамилия")]
-        public string Surname { get; private set; }
+        public string Surname { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("phone")]
         [DisplayName("Телефон")]
-        public string Phone { get; private set; }
+        public string Phone { get; protected internal set; } = string.Empty;
 
+        [Browsable(false)]
+        public ICollection<Car> Cars { get; protected internal set; } = new List<Car>();
+
+        protected Client() { }
 
         private Client(string name, string surname, string phone)
         {

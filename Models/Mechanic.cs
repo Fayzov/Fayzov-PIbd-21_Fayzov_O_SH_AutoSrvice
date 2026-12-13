@@ -1,28 +1,48 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Reflection;
 using AutoService.Enums;
 
 namespace AutoService.Models
 {
+    [Table("mechanics")]
     public class Mechanic
     {
-        public int Id { get; private set; }
+        [Key]
+        [Column("id")]
+        public int Id { get; protected internal set; }
 
+        [Required]
+        [Column("name")]
         [DisplayName("Имя")]
-        public string Name { get; private set; }
+        public string Name { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("surname")]
         [DisplayName("Фамилия")]
-        public string Surname { get; private set; }
+        public string Surname { get; protected internal set; } = string.Empty;
 
+        [Required]
+        [Column("qualification")]
         [Browsable(false)]
-        public Qualification Qualification { get; private set; }
+        public Qualification Qualification { get; protected internal set; }
 
+        [NotMapped]
         [DisplayName("Квалификация")]
         public string QualificationDisplay => GetQualificationDescription();
 
+        [Required]
+        [Column("experience_year")]
         [DisplayName("Стаж (лет)")]
-        public int ExperienceYear { get; private set; }
+        public int ExperienceYear { get; protected internal set; }
+
+        [Browsable(false)]
+        public ICollection<Appointment> Appointments { get; protected internal set; } = new List<Appointment>();
+
+        protected Mechanic() { }
 
         private Mechanic(string name, string surname, Qualification qualification, int experienceYear)
         {

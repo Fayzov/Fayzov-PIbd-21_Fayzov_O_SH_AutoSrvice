@@ -1,6 +1,8 @@
 ﻿using Serilog;
 using Unity;
 using AutoService.Data;
+using AutoService.Forms.Reports;
+using AutoService.Reports;
 using AutoService.Repositories.Implementations;
 using AutoService.Repositories.Interfaces;
 
@@ -25,6 +27,10 @@ namespace AutoService
             container.RegisterType<IPerformedWorkRepository, PerformedWorkRepository>();
             container.RegisterType<IUsedPartRepository, UsedPartRepository>();
 
+            container.RegisterType<ReferenceWordReport>();
+            container.RegisterType<OperationsExcelReport>();
+            container.RegisterType<RevenuePdfReport>();
+
             container.RegisterType<MainForm>();
             container.RegisterType<ClientListForm>();
             container.RegisterType<ClientEditForm>();
@@ -42,6 +48,10 @@ namespace AutoService
             container.RegisterType<PerformedWorkEditForm>();
             container.RegisterType<UsedPartListForm>();
             container.RegisterType<UsedPartEditForm>();
+
+            container.RegisterType<WordReportForm>();
+            container.RegisterType<ExcelReportForm>();
+            container.RegisterType<PdfReportForm>();
 
             return container;
         }
